@@ -317,6 +317,11 @@ def create_app():
             per_location=per_location
         )
 
+    # Health check for deployment platforms
+    @app.route("/health")
+    def health():
+        return {"status": "ok"}, 200
+
     return app
 
 
