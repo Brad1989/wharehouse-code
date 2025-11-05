@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Admin Dashboard</h1>
+
+<section>
+  <div class="stats">
+    <div class="stat">
+      <div class="label">Total Products</div>
+      <div class="value">{{ total_products }}</div>
+    </div>
+    <div class="stat">
+      <div class="label">Total Locations</div>
+      <div class="value">{{ total_locations }}</div>
+    </div>
+    <div class="stat">
+      <div class="label">Total Quantity Across All Locations</div>
+      <div class="value">{{ total_quantity }}</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Per Location Summary</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Location</th>
+        <th>Distinct Products</th>
+        <th>Total Quantity</th>
+        <th>Terms Agreed</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for row in per_location %}
+        <tr>
+          <td><a href="{{ url_for('location_detail', location_id=row.location.id) }}">{{ row.location.name }}</a></td>
+          <td>{{ row.distinct_products }}</td>
+          <td>{{ row.total_quantity }}</td>
+          <td>{{ "Yes" if row.location.terms_agreed else "No" }}</td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>Data Exports</h2>
+  <ul>
+    <li><a href="{{ url_for('export_products_csv') }}">Download Products CSV</a></li>
+    <li><a href="{{ url_for('export_locations_csv') }}">Download Locations CSV</a></li>
+    <li><a href="{{ url_for('export_inventory_csv') }}">Download Inventory CSV</a></li>
+  </ul>
+</section>
+{% endblock %}

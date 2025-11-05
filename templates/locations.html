@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Locations</h1>
+
+<div class="actions">
+  <form method="get" action="{{ url_for('locations') }}" class="inline">
+    <input type="text" name="q" placeholder="Search locations..." value="{{ q }}">
+    <button type="submit">Search</button>
+    <a href="{{ url_for('export_locations_csv') }}" class="button">Export CSV</a>
+  </form>
+</div>
+
+<section class="add-form">
+  <h2>Add Location</h2>
+  <form method="post" action="{{ url_for('locations') }}">
+    <label>Name
+      <input type="text" name="name" required>
+    </label>
+    <label>Address
+      <input type="text" name="address">
+    </label>
+    <button type="submit">Add</button>
+  </form>
+</section>
+
+<section class="list">
+  <h2>Location List ({{ locations|length }})</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Address</th>
+        <th>Terms</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for loc in locations %}
+        <tr>
+          <td><a href="{{ url_for('location_detail', location_id=loc.id) }}">{{ loc.name }}</a></td>
+          <td>{{ loc.address }}</td>
+          <td>
+            {% if loc.terms_agreed %}
+              Agreed by {{ loc.signer_name }} on {{ loc.agreed_at.strftime("%Y-%m-%d") if loc.agreed_at else "" }}
+            {% else %}
+              Not agreed
+            {% endif %}
+          </td>
+          <td>
+            <form method="post" action="{{ url_for('delete_location', location_id=loc.id) }}" onsubmit="return confirm('Delete location {{ loc.name }}?');">
+              <button type="submit" class="danger">Delete</button>
+            </form>
+          </td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endblock %}
