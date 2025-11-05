@@ -1,0 +1,140 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Warehouse Inventory (Static Preview)</title>
+  <link rel="stylesheet" href="static/style.css">
+  <style>
+    nav a { margin-right: 10px; }
+    .hidden { display: none; }
+    .section { margin-top: 10px; }
+  </style>
+</head>
+<body>
+  <header>
+    <nav>
+      <a href="#" data-view="locations">Locations</a>
+      <a href="#" data-view="products">Products</a>
+      <a href="#" data-view="admin">Admin</a>
+    </nav>
+  </header>
+  <main>
+    <div id="flash" class="flash"></div>
+
+    <!-- Locations View -->
+    <section id="view-locations" class="section">
+      <h1>Locations</h1>
+      <div class="actions">
+        <input type="text" id="search-location" placeholder="Search locations...">
+        <button id="export-locations">Export CSV</button>
+      </div>
+      <div class="add-form">
+        <h2>Add Location</h2>
+        <label>Name <input type="text" id="loc-name"></label>
+        <label>Address <input type="text" id="loc-address"></label>
+        <button id="add-location">Add</button>
+      </div>
+      <div class="list">
+        <h2>Location List</h2>
+        <table id="locations-table">
+          <thead>
+            <tr><th>Name</th><th>Address</th><th>Terms</th><th>Actions</th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <div id="location-detail" class="hidden">
+        <hr>
+        <h2 id="location-title"></h2>
+        <p id="location-address"></p>
+
+        <h3>Inventory</h3>
+        <div class="inline">
+          <label>Product SKU
+            <input type="text" id="inv-sku" list="product-skus" placeholder="Type or pick SKU">
+          </label>
+          <datalist id="product-skus"></datalist>
+          <label>Quantity
+            <input type="number" id="inv-qty" min="0" value="0">
+          </label>
+          <button id="add-inventory">Add/Update</button>
+          <button id="export-inventory">Export Inventory CSV</button>
+        </div>
+        <table id="inventory-table">
+          <thead><tr><th>SKU</th><th>Name</th><th>Quantity</th><th></th></tr></thead>
+          <tbody></tbody>
+        </table>
+
+        <h3>Terms &amp; Conditions Agreement</h3>
+        <div id="terms-status"></div>
+        <div id="terms-form">
+          <div class="terms-box">
+            <p>By operating this location, you agree to comply with company policies for inventory accuracy, audit cooperation, and data integrity.</p>
+          </div>
+          <label><input type="checkbox" id="agree-checkbox"> I agree to the terms and conditions</label>
+          <label>Signer full name <input type="text" id="signer-name"></label>
+          <div>
+            <canvas id="signature-pad" width="500" height="200" style="border:1px solid #aaa; background:#fff;"></canvas>
+          </div>
+          <div class="signature-actions">
+            <button id="clear-signature">Clear</button>
+            <button id="save-signature">Save Signature</button>
+          </div>
+          <button id="submit-terms">Submit Agreement</button>
+        </div>
+        <div id="signature-preview" class="hidden"></div>
+        <button id="close-location">Close</button>
+      </div>
+    </section>
+
+    <!-- Products View -->
+    <section id="view-products" class="section hidden">
+      <h1>Products</h1>
+      <div class="add-form">
+        <h2>Add Product</h2>
+        <label>Name <input type="text" id="prod-name"></label>
+        <label>SKU <input type="text" id="prod-sku"></label>
+        <button id="add-product">Add</button>
+      </div>
+      <div class="import-export">
+        <h2>Import/Export</h2>
+        <label>Upload Excel (.xlsx) <input type="file" id="prod-file" accept=".xlsx"></label>
+        <button id="import-products">Import</button>
+        <button id="export-products">Export Products CSV</button>
+      </div>
+      <div class="list">
+        <h2>Product Catalog</h2>
+        <table id="products-table">
+          <thead><tr><th>SKU</th><th>Name</th><th></th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Admin View -->
+    <section id="view-admin" class="section hidden">
+      <h1>Admin Dashboard</h1>
+      <div class="stats">
+        <div class="stat"><div class="label">Total Products</div><div class="value" id="stat-total-products">0</div></div>
+        <div class="stat"><div class="label">Total Locations</div><div class="value" id="stat-total-locations">0</div></div>
+        <div class="stat"><div class="label">Total Quantity Across All Locations</div><div class="value" id="stat-total-qty">0</div></div>
+      </div>
+      <h2>Per Location Summary</h2>
+      <table id="admin-table">
+        <thead><tr><th>Location</th><th>Distinct Products</th><th>Total Quantity</th><th>Terms Agreed</th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <h2>Data Exports</h2>
+      <ul>
+        <li><button id="export-products-admin">Download Products CSV</button></li>
+        <li><button id="export-locations-admin">Download Locations CSV</button></li>
+        <li><button id="export-inventory-admin">Download Inventory CSV</button></li>
+      </ul>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/signature_pad@4.1.7/dist/signature_pad.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <script src="static/app.js"></script>
+</body>
+</html>
