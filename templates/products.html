@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Products</h1>
+
+<section class="add-form">
+  <h2>Add Product</h2>
+  <form method="post" action="{{ url_for('products') }}">
+    <label>Name
+      <input type="text" name="name" required>
+    </label>
+    <label>SKU
+      <input type="text" name="sku" required>
+    </label>
+    <button type="submit">Add</button>
+  </form>
+</section>
+
+<section class="import-export">
+  <h2>Import/Export</h2>
+  <form method="post" action="{{ url_for('import_products') }}" enctype="multipart/form-data" class="inline">
+    <label>Upload Excel (.xlsx)
+      <input type="file" name="file" accept=".xlsx" required>
+    </label>
+    <button type="submit">Import</button>
+  </form>
+  <a href="{{ url_for('export_products_csv') }}" class="button">Export Products CSV</a>
+</section>
+
+<section class="list">
+  <h2>Product Catalog ({{ products|length }})</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>SKU</th>
+        <th>Name</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for p in products %}
+        <tr>
+          <td>{{ p.sku }}</td>
+          <td>{{ p.name }}</td>
+          <td>
+            <form method="post" action="{{ url_for('delete_product', product_id=p.id) }}" onsubmit="return confirm('Delete product {{ p.sku }}?');">
+              <button type="submit" class="danger">Delete</button>
+            </form>
+          </td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+
+{% endblock %}

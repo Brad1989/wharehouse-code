@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: warehouse-inventory
+    env: docker
+    plan: free
+    autoDeploy: true
+    healthCheckPath: /health
+    envVars:
+      - key: SECRET_KEY
+        value: ${SECRET_KEY}
+      - key: DATABASE_URL
+        # Use Render Postgres connection string or override with sqlite for testing
+        value: ${DATABASE_URL}
+    dockerfilePath: ./Dockerfile
+
+databases:
+  - name: warehouse-db
